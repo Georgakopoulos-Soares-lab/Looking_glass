@@ -29,12 +29,12 @@ writes are not in `MD5SUMS`, because they are rewritten on every run.
 
 | Column | Meaning |
 |---|---|
-| `removed` | `true` when a quality rule removes the assembly (NCBI suppressed/atypical; prokaryote contamination > 5%; viral CheckV completeness < 90%) |
+| `removed` | `true` when a quality rule removes the assembly (NCBI suppressed/atypical; prokaryote contamination > 5%; viral CheckV completeness < 90% or CheckV contamination > 5%) |
 | `reason` | the first rule that applies |
 | `contamination_used`, `contamination_source` | the contamination value that was used and where it came from (NCBI CheckM or CheckM2) |
 | `in_quality_index` | the assembly has a row in the quality index (assemblies without one are kept) |
 | `in_analysis_set` | `false` only for viruses outside the dsDNA phyla or ≤ 5 kb |
-| `analysed` | `not removed and in_analysis_set`: the 121,683 assemblies of the paper |
+| `analysed` | `not removed and in_analysis_set`: the 121,538 assemblies of the paper |
 
 ```python
 import polars as pl

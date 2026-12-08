@@ -18,7 +18,7 @@ Section 2 writes the finalised quality-control verdict of every assembly to `HDN
 ```python
 import polars as pl
 qc = pl.read_csv("HDNA_database/quality/assemblies_qc.tsv.gz", separator="\t")
-paper = qc.filter(pl.col("analysed"))["accession_id"]   # QC passed, dsDNA viruses only: the paper's 121,683 assemblies
+paper = qc.filter(pl.col("analysed"))["accession_id"]   # QC passed, dsDNA viruses only: the paper's 121,538 assemblies
 ```
 
 Figures and tables are written to `HDNA_figures/` next to the notebook (ignored by git).
