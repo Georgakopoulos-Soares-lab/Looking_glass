@@ -1,0 +1,11 @@
+# the database is shared separately; only its README goes in git
+HDNA_database/*
+!HDNA_database/README.md
+
+# notebook outputs
+HDNA_figures/
+*_figures/
+MAD_OUTLIERS_species.txt
+mad_vs_resid_summary.csv
+.ipynb_checkpoints/
+.DS_Store

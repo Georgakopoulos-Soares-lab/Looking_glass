@@ -1,6 +1,29 @@
 # Looking_glass
 
-Analysis notebook for **Through the Genomic Looking-Glass: H-DNA, Microsatellites and Genome Architecture**.
+Analysis notebooks for **Through the Genomic Looking-Glass: H-DNA, Microsatellites and Genome Architecture**.
+
+| Notebook | What it is |
+|---|---|
+| `HDNA_Analysis_v2.ipynb` | The full H-DNA analysis notebook (sections 1–18), including the outlier, mixed-model, viral-host and animation sections. Reads every input from `HDNA_database/`. |
+| `HDNA_Analysis.ipynb` | A trimmed version with only the parts used in the paper (described below). |
+
+## Quick start (`HDNA_Analysis_v2.ipynb`)
+
+1. Clone this repository.
+2. Copy the `HDNA_database/` folder (shared separately, 3.5 GB) into the repository root, next to the notebook. Its `README.md` (also in git) lists every file and the section that reads it; check the copy with `md5sum -c MD5SUMS` from inside the folder.
+3. Run the cells in order. The configuration cell finds `HDNA_database/` next to the notebook (or one folder up), so no path needs editing.
+
+Section 2 writes the finalised quality-control verdict of every assembly to `HDNA_database/quality/assemblies_qc.tsv.gz` (and the analysed accessions to `analysed_accessions.txt`). Other notebooks can filter with it without re-doing the quality control:
+
+```python
+import polars as pl
+qc = pl.read_csv("HDNA_database/quality/assemblies_qc.tsv.gz", separator="\t")
+paper = qc.filter(pl.col("analysed"))["accession_id"]   # QC passed, dsDNA viruses only: the paper's 121,683 assemblies
+```
+
+Figures and tables are written to `HDNA_figures/` next to the notebook (ignored by git).
+
+## `HDNA_Analysis.ipynb`
 
 `HDNA_Analysis.ipynb` takes the H-DNA calls of 320,823 genome assemblies (55,437 species across the three domains of life and dsDNA viruses) and produces the H-DNA statistics and figures of the manuscript. It covers:
 
@@ -15,7 +38,7 @@ Analysis notebook for **Through the Genomic Looking-Glass: H-DNA, Microsatellite
 
 The H-DNA calls themselves come from HSeeker and the STRs from PERF. The extraction pipeline is not part of this repository.
 
-## What the notebook produces
+### What the notebook produces
 
 | Section | Content | Manuscript |
 |---|---|---|
@@ -40,7 +63,7 @@ Some parts of the manuscript come from elsewhere and are **not** in this noteboo
 - the schematic of Figure 1;
 - the repetitiveness analysis of Figure 5B.
 
-## Inputs
+### Inputs
 
 All paths are set in the configuration cell (section 1) or at the top of the section that reads them. Set `ROOT` to the project directory and run the notebook from its `notebooks/` folder; the relative paths (`../…`) resolve against it.
 
